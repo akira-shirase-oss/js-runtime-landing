@@ -1,13 +1,13 @@
 @import './tokens.css';
 
 /* ---------- Fonts: jsrt's three families, self-hosted (design/README.md) ----------
-   Jost names things: the hero, each page's title, the section titles, the wordmark. Plus Jakarta Sans
+   Space Grotesk names things: the hero, each page's title, the section titles, the wordmark. Plus Jakarta Sans
    sets everything inside them; JetBrains Mono sets commands and code. All three are OFL, Latin-subset variable
    files (licences beside them). Each has a local fallback sized to its metrics at the setting the page uses, so the
    swap moves nothing (CLS 0). */
 @font-face {
-  font-family: 'Jost';
-  src: url('/fonts/jost-latin-var.woff2') format('woff2');
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-latin-var.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -28,11 +28,11 @@
 }
 /* Metrics measured at weight 500 (titles), 400 (text) and 400 (code) against Arial and Courier New. */
 @font-face {
-  font-family: 'Jost Fallback';
+  font-family: 'Space Grotesk Fallback';
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
-  size-adjust: 99.83%;
-  ascent-override: 107.19%;
-  descent-override: 37.56%;
+  size-adjust: 109.55%;
+  ascent-override: 89.82%;
+  descent-override: 26.65%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -54,7 +54,7 @@
 
 /* ---------- Tokens (colours live in tokens.css) ---------- */
 :root {
-  --font-title: 'Jost', 'Jost Fallback', sans-serif;
+  --font-title: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   --font-text: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
   --font-code: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
   /* Shape, from the theme: --radius and its steps (sm, md, lg, xl). */
@@ -151,11 +151,11 @@ p {
   font-weight: inherit;
   font-size: inherit;
 }
-/* Jost: a real variable weight, so titles use 500 and never a synthesised bold. */
+/* Space Grotesk: a real variable weight, so titles use 500 and never a synthesised bold. */
 .t-hero,
 .t-h2 {
   font-synthesis: none;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 /* Balanced line lengths on headings and short text */
 h1,
@@ -173,15 +173,15 @@ figcaption {
 /* ---------- Type presets ---------- */
 .t-hero {
   font-family: var(--font-title);
-  font-size: 76px;
-  line-height: 1.02;
+  font-size: 68px;
+  line-height: 1.04;
   font-weight: 500;
   color: var(--c-ink);
 }
 .t-h2 {
   font-family: var(--font-title);
-  font-size: 56px;
-  line-height: 1.05;
+  font-size: 50px;
+  line-height: 1.08;
   font-weight: 500;
   color: var(--c-ink);
 }

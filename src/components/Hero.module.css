@@ -92,11 +92,11 @@
 }
 @media (max-width: 899px) {
   .headline {
-    font-size: 52px;
+    font-size: 46px;
   }
 }
 @media (max-width: 499px) {
   .headline {
-    font-size: 42px;
+    font-size: 38px;
   }
 }

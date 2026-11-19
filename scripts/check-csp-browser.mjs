@@ -338,7 +338,7 @@ await visit('/', desktop, async (page, report) => {
   await context.close()
 }
 
-// The fonts actually drawn (Chromium's own record of the platform font per node): titles in Jost,
+// The fonts actually drawn (Chromium's own record of the platform font per node): titles in Space Grotesk,
 // text in Plus Jakarta Sans, both as the downloaded web fonts, never their local fallbacks.
 await visit('/', desktop, async (page, report) => {
   interactions++
@@ -347,8 +347,8 @@ await visit('/', desktop, async (page, report) => {
   await cdp.send('CSS.enable')
   const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
   const want = [
-    ['main h1', 'Jost'],
-    ['main h2', 'Jost'],
+    ['main h1', 'Space Grotesk'],
+    ['main h2', 'Space Grotesk'],
     ['main p', 'Plus Jakarta Sans'],
     ['nav a', 'Plus Jakarta Sans'],
     ['footer > p', 'Plus Jakarta Sans'],
@@ -367,7 +367,10 @@ await visit('/', desktop, async (page, report) => {
     const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId })
     const main = [...fonts].sort((a, b) => b.glyphCount - a.glyphCount)[0]
     await page.evaluate(() => document.querySelectorAll('[data-font-probe]').forEach((e) => e.removeAttribute('data-font-probe')))
-    if (!main || main.familyName !== family || !main.isCustomFont) report(`${selector} is drawn in ${main ? `${main.familyName}${main.isCustomFont ? '' : ' (local)'}` : 'nothing'}, not the ${family} web font`)
+    // A variable font can report its default instance's style after the family ("Space Grotesk Light"): the
+    // family is what's checked, and that it is the downloaded web font, never a local one.
+    const sameFamily = main && (main.familyName === family || main.familyName.startsWith(`${family} `))
+    if (!main || !sameFamily || !main.isCustomFont) report(`${selector} is drawn in ${main ? `${main.familyName}${main.isCustomFont ? '' : ' (local)'}` : 'nothing'}, not the ${family} web font`)
   }
 })
 
